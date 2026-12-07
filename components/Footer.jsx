@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { services } from "@/lib/data";
 import Logo from "./Logo";
+import NewsletterForm from "./NewsletterForm";
 export default function Footer() {
   const cols = [
     ["Support", ["FAQ", "User guide", "Testimonial", "Customer"]],
@@ -22,7 +23,7 @@ export default function Footer() {
           <p className="text-sm my-3 text-black/45">
             Stay up to date with our latest project and gardening tips.
           </p>
-          <form
+          {/* <form
             className="mt-8 flex rounded-xl lg:w-[40vw] shadow bg-mist p-1"
             action="#">
             <input
@@ -37,7 +38,8 @@ export default function Footer() {
               aria-label="Subscribe">
               ↗
             </button>
-          </form>
+          </form> */}
+          <NewsletterForm/>
         </div>
         <div className="grid md:grid-cols-3 grid-cols-1 gap-4 text-sm uppercase">
           {cols.map(([h, items]) => (
