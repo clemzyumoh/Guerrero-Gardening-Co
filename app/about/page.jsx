@@ -10,7 +10,8 @@ export default function About() {
     <>
       <div className="relative">
         <Navbar />
-        <Hero title="About us" crumb="About" />
+        {/* <Hero title="About us" crumb="About" /> */}
+        <Hero title="About us" crumb="About" img="/images/heroa1.png" alt="about hero img" />
       </div>
       <section className="px-5 py-16 md:px-10">
         <div className="grid gap-6 md:grid-cols-2">

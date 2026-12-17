@@ -14,8 +14,11 @@ const rye = Rye({
 });
 
 export const metadata = {
-  title: "leaflife | Garden design and landscaping",
-  description: "Garden design, planting, hardscaping and maintenance.",
+  title: {
+    default: "Guerrero Gardening Co. | Landscaping, Yard Care and Hauling",
+    template: "%s | Guerrero Gardening Co.",
+  },
+  description: "Landscaping, yard care and hauling services.",
 };
 export default function RootLayout({ children }) {
   return (

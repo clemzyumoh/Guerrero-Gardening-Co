@@ -3,10 +3,21 @@ import { services } from "@/lib/data";
 import Logo from "./Logo";
 import NewsletterForm from "./NewsletterForm";
 export default function Footer() {
+  // const cols = [
+  //   ["Support", ["FAQ", "User guide", "Testimonial", "Customer"]],
+  //   ["Links", ["About us", "Stories", "Projects", "Blog"]],
+  //   ["Services", services.slice(0, 4).map((s) => s.title)],
+  // ];
   const cols = [
-    ["Support", ["FAQ", "User guide", "Testimonial", "Customer"]],
-    ["Links", ["About us", "Stories", "Projects", "Blog"]],
-    ["Services", services.slice(0, 4).map((s) => s.title)],
+    [
+      "Company",
+      [
+        ["About us", "/about"],
+        ["Projects", "/projects"],
+        ["Contact", "/contact"],
+      ],
+    ],
+    ["Services", services.map((s) => [s.title, `/services/${s.slug}`])],
   ];
   return (
     <footer className="bg-[#E9E8D6] px-5 py-12  md:px-10">
@@ -39,15 +50,29 @@ export default function Footer() {
               ↗
             </button>
           </form> */}
-          <NewsletterForm/>
+          <NewsletterForm />
         </div>
-        <div className="grid md:grid-cols-3 grid-cols-1 gap-4 text-sm uppercase">
+        {/* <div className="grid md:grid-cols-3 grid-cols-1 gap-4 text-sm uppercase">
           {cols.map(([h, items]) => (
             <div key={h}>
               <p className="mb-4 font-medium">{h}</p>
               <ul className="space-y-3 text-black/55">
                 {items.map((i) => (
                   <li key={i}>{i}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div> */}
+        <div className="grid grid-cols-2 gap-4 text-sm uppercase">
+          {cols.map(([h, items]) => (
+            <div key={h}>
+              <p className="mb-4 font-medium">{h}</p>
+              <ul className="space-y-3 text-black/55">
+                {items.map(([l, href]) => (
+                  <li key={l}>
+                    <Link href={href}>{l}</Link>
+                  </li>
                 ))}
               </ul>
             </div>

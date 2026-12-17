@@ -13,6 +13,12 @@ export default function Home() {
         {/* <Ph className="absolute inset-0" /> */}
         <Ph
           src="/images/herog.png"
+          alt=""
+          priority
+          className="absolute inset-0"
+        />
+        <Ph
+          src="/images/herog.png"
           alt="Front yard garden"
           width={1920}
           height={1080}
@@ -21,6 +27,8 @@ export default function Home() {
           priority
           className="absolute inset-0"
         />
+       
+
         {/* <image
          src="/images/herog.png"
           alt="Front yard garden"
@@ -69,7 +77,10 @@ export default function Home() {
       <section className="px-5 py-16 md:px-10">
         <div className="flex justify-between">
           <Tag>SERVICES</Tag>
-          <Link href="/services" className="text-sm underline">
+          {/* <Link href="/services" className="text-sm underline">
+            See more services
+          </Link> */}
+          <Link href="/services" className="ml-auto text-sm underline">
             See more services
           </Link>
         </div>

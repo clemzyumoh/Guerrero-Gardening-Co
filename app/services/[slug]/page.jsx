@@ -13,10 +13,14 @@ const features = [
   "Plant selection and installation",
   "Sustainable, eco-friendly options",
 ];
+export function generateMetadata({ params }) {
+  return { title: services.find((x) => x.slug === params.slug)?.title };
+}
 export const generateStaticParams = () =>
   services.map((s) => ({ slug: s.slug }));
 export default function Service({ params }) {
   const s = services.find((x) => x.slug === params.slug);
+  
   if (!s) notFound();
   const [first, ...rest] = s.title.split(" ");
   return (
@@ -33,7 +37,8 @@ export default function Service({ params }) {
             </h1>
             <Ph
               src={s.img}
-              alt={s.title}
+             // alt={s.title}
+              alt={s.alt}
               className="mt-6 grid aspect-video place-items-center rounded-3xl">
               <span className="relative grid h-14 w-14 place-items-center rounded-full bg-white">
                 ▶
@@ -46,7 +51,7 @@ export default function Service({ params }) {
           /> */}
           <Ph
             src={s.img2}
-            alt={`${s.title} detail`}
+            alt={`${s.alt} detail`}
             className="aspect-[3/4] rounded-3xl md:aspect-auto"
           />
         </div>
